@@ -14,21 +14,15 @@ sequence identity (seqID) versus TM-score distribution of each ARG class.
 
 ---
 
-## Two modes
-
-ARP structures are clustered at 20% sequence identity, conserved residues are identified within 
-each cluster, and all candidate structures are assigned to these cluster-level models. The 
-modes mainly differ in how conserved residues are identified.
+## Two modes 
 
 | Mode | Flag | Conserved residues identified by | Use when |
 |---|---|---|---|
-| **default** | `--mode default` | CONSTRUCT — evolutionary rates weighted by spatially proximate neighbours | Precision matters, particularly for antibiotic resistance genes at clinically relevant MICs |
+| **default** | `--mode default` | CONSTRUCT — evolutionary rates weighted by spatially proximate neighbours | Precision matters, particularly for predicting clinically relevant antibiotic resistance genes |
 | **lddt** (relaxed) | `--mode lddt` | lDDT-based structural conservation, as in the original ARG-PASS framework | Sensitivity matters, and to also detect ARG-like folds conferring pre-resistance MICs |
 
-The default mode additionally restricts its training distribution to alignments where the
-target and candidate are of comparable length (0.90–1.10), where TM-score and sequence
-identity are most reliable. The relaxed mode omits this filter, retaining more divergent
-folds in the training distribution. 
+The default mode also restricts its training distribution to alignments where the
+target and candidate are of comparable length (0.90–1.10). 
 
 ---
 
