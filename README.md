@@ -196,8 +196,7 @@ ARG-PASS/
 ├── databases/
 │   ├── default/{class}/ # default mode conserved ARP region databases + training distribution
 │   └── lddt/{class}/    # relaxed mode conserved ARP region databases + training distribution
-├── example/            # example structure and expected output
-├── notebooks/          # functional prediction notebook, kept as documentation
+├── example/            # example structure and expected output     
 └── environment.yml
 ```
 
