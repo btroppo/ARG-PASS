@@ -99,7 +99,7 @@ webserver (in development).
 ## Installation
 
 ```bash
-git clone -b v2.0 https://github.com/btroppo/ARG-PASS.git
+git clone https://github.com/btroppo/ARG-PASS.git
 cd ARG-PASS
 
 conda env create -f environment.yml
