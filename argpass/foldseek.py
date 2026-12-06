@@ -32,7 +32,7 @@ def search(input_dir, database, out_path, binary=None, exhaustive=True, threads=
     """Run foldseek easy-search of every .pdb in input_dir against database.
 
     database is the path prefix of the Foldseek database, e.g.
-    databases/v2.0/AAC_1/conserved_ARPs.
+    databases/default/AAC_1/conserved_ARPs.
     """
     foldseek = find_foldseek(binary)
 
