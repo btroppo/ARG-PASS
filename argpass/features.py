@@ -23,10 +23,10 @@ COVERAGE_MAX = 1.10
 MIN_STRUCTURES_FOR_COVERAGE_FILTER = 10
 
 # Modes in which the coverage filter is applied to the training distribution.
-# The v2.0 mode restricts training to alignments of comparable length, where
+# The default mode restricts training to alignments of comparable length, where
 # TM-score and seqID are most trustworthy. The lddt mode deliberately omits this
 # so that more divergent folds are retained in the training distribution.
-COVERAGE_FILTER_MODES = {"v2.0"}
+COVERAGE_FILTER_MODES = {"default"}
 
 
 def load_foldseek(path, drop_self=False):
@@ -64,7 +64,7 @@ def should_filter_coverage(df, mode):
 
     Two conditions must hold:
 
-    1. The mode applies the filter at all. Only the v2.0 mode does; the lddt
+    1. The mode applies the filter at all. Only the default mode does; the lddt
        mode omits it by design, so that more divergent folds are retained in
        the training distribution and the model is less strict.
     2. The class has at least MIN_STRUCTURES_FOR_COVERAGE_FILTER structures, so
