@@ -2,7 +2,7 @@ name: argpass
 channels: [conda-forge, bioconda]
 dependencies:
   - python>=3.9,<3.13
-  - foldseek>=10
+  - foldseek=11.b853a93
   - pandas>=2.0
   - numpy>=1.24
   - scikit-learn>=1.3

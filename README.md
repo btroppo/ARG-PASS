@@ -222,7 +222,10 @@ Both modes use Foldseek:
 ## Requirements
 
 - Python ≥ 3.9
-- Foldseek ≥ 10
+- Foldseek 11 (`11.b853a93`), pinned in `environment.yml`. Results with the included databases and
+  training distributions were validated with this version; other versions may give different results.
+  If installing Foldseek manually, use the release 11 binary (e.g. `foldseek-linux-avx2`)
+  and pass it with `--foldseek-bin`.
 - pandas, numpy, scikit-learn, matplotlib
 
 All installed by `environment.yml`.
