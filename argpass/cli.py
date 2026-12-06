@@ -16,7 +16,7 @@ import pandas as pd
 from . import foldseek, plotting, svm
 from .features import load_candidates
 
-MODES = ["v2.0", "lddt"]
+MODES = ["default", "lddt"]
 DB_NAME = "conserved_ARPs.pdb"
 TRAINING_NAME = "training.out"
 
@@ -91,8 +91,8 @@ def main(argv=None):
                    help="Directory of candidate .pdb structures")
     p.add_argument("--out", required=True,
                    help="Output CSV of predictions")
-    p.add_argument("--mode", default="v2.0", choices=MODES,
-                   help="Conserved-residue definition (default: v2.0)")
+    p.add_argument("--mode", default="default", choices=MODES,
+                   help="Conserved-residue definition (default: default)")
     p.add_argument("--class", dest="arg_class", default="all",
                    help="ARG class to test, or 'all' (default: all)")
     p.add_argument("--databases", default="databases",

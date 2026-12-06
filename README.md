@@ -1,4 +1,4 @@
-# ARG-PASS v2.0
+# ARG-PASS 2.0
 
 **Antibiotic Resistance Gene prediction by PAirwise Sequence vs Structure**
 
@@ -7,9 +7,9 @@ candidate protein structures against conserved regions of antibiotic resistance 
 (ARP) structures using Foldseek, then predicts function with a one-class SVM trained on the
 sequence identity (seqID) versus TM-score distribution of each ARG class.
 
-> **ARG-PASS v2.0 is described in a preprint and is not yet peer-reviewed**
+> **ARG-PASS 2.0 is described in a preprint and is not yet peer-reviewed**
 > For the version accompanying the Microbiome paper, see the [`v1.0` tag](../../tree/v1.0)
-> or [`README_v1.0.md`](README_v1.0.md). v2.0 supersedes it and is described in
+> or [`README_v1.0.md`](README_v1.0.md). ARG-PASS 2.0 supersedes it and is described in
 > [preprint](https://doi.org/10.64898/2026.10.21.760772).
 
 ---
@@ -22,7 +22,7 @@ modes mainly differ in how conserved residues are identified.
 
 | Mode | Flag | Conserved residues identified by | Use when |
 |---|---|---|---|
-| **v2.0** (default) | `--mode v2.0` | CONSTRUCT — evolutionary rates weighted by spatially proximate neighbours | Precision matters, particularly for antibiotic resistance genes at clinically relevant MICs |
+| **default** | `--mode default` | CONSTRUCT — evolutionary rates weighted by spatially proximate neighbours | Precision matters, particularly for antibiotic resistance genes at clinically relevant MICs |
 | **lddt** (relaxed) | `--mode lddt` | lDDT-based structural conservation, as in the original ARG-PASS framework | Sensitivity matters, and to also detect ARG-like folds conferring pre-resistance MICs |
 
 The default mode additionally restricts its training distribution to alignments where the
@@ -58,8 +58,8 @@ noted in the last column.
 | `APH_4` | APH(9) | aminoglycosides | `lddt` only |
 | `class_A_1` | class A β-lactamases | β-lactams | both |
 | `class_A_2` | class A β-lactamases | β-lactams | both |
-| `sub_class_B1` | class B1 β-lactamases | β-lactams | `v2.0` only |
-| `sub_class_B2` | class B2 β-lactamases | β-lactams | `v2.0` only |
+| `sub_class_B1` | class B1 β-lactamases | β-lactams | `default` only |
+| `sub_class_B2` | class B2 β-lactamases | β-lactams | `default` only |
 | `sub_class_B1_B2` | class B1 and B2 β-lactamases | β-lactams | `lddt` only |
 | `sub_class_B3` | class B3 β-lactamases | β-lactams | both |
 | `class_C` | class C β-lactamases | β-lactams | both |
@@ -141,7 +141,7 @@ and not for others.
 |---|---|---|
 | `--input` | required | Directory containing candidate `.pdb` structures |
 | `--out` | required | Path of the output CSV; figures and alignments are written alongside it |
-| `--mode` | `v2.0` | `v2.0` or `lddt` |
+| `--mode` | `default` | `default` or `lddt` |
 | `--class` | `all` | ARG class to test, or `all` for every available class |
 | `--databases` | `databases` | Root of the Foldseek databases directory |
 | `--foldseek-bin` | auto | Path to the Foldseek executable, if not on `PATH` |
@@ -169,7 +169,7 @@ A CSV with one row per candidate per ARG class:
 |---|---|
 | `candidate` | Candidate structure name |
 | `ARG_class` | ARG class model tested against |
-| `mode` | `v2.0` or `lddt` |
+| `mode` | `default` or `lddt` |
 | `prediction` | `yes` or `no` |
 | `decision_value` | Signed distance from the one-class SVM boundary; higher is more confident and a negative value is outside the boundary and predicted non-functional|
 | `best_subject_tmscore` | Closest conserved ARP region by TM-score |
@@ -194,8 +194,8 @@ Alongside the CSV, for each class:
 ARG-PASS/
 ├── argpass/            # package
 ├── databases/
-│   ├── v2.0/{class}/   # default mode conserved ARP region databases + training distribution
-│   └── lddt/{class}/   # relaxed mode conserved ARP region databases + training distribution
+│   ├── default/{class}/ # default mode conserved ARP region databases + training distribution
+│   └── lddt/{class}/    # relaxed mode conserved ARP region databases + training distribution
 ├── example/            # example structure and expected output
 ├── notebooks/          # functional prediction notebook, kept as documentation
 └── environment.yml
@@ -205,7 +205,7 @@ ARG-PASS/
 
 ## Citation
 
-If you use ARG-PASS v2.0, please cite:
+If you use ARG-PASS 2.0, please cite:
 
 > Bartrop, L., Grenier, F., Bielawski, J., Rodrigue, S., & Haraoui, L.-P. (2026). 
 > ARG-PASS v2.0 expands global resistome surveillance to reveal previously unrecognized 
